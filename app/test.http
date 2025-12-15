@@ -1,0 +1,10 @@
+### Summarize POST
+POST http://127.0.0.1:8000/summarize
+Content-Type: application/json
+
+{
+  "text": "FastAPI is a modern web framework for building APIs with Python."
+}
+
+### Stats GET
+GET http://127.0.0.1:8000/stats

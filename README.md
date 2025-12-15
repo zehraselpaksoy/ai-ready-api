@@ -1,76 +1,32 @@
-\# AI-Ready REST API
+# AI-Ready REST API
 
+## Açıklama
+Bu proje, **FastAPI ile geliştirilmiş asenkron bir REST API**dir ve AI modelleri ile entegrasyona hazırdır.  
+API, sistem durumunu kontrol etme, metin özetleme ve istek sayısını takip etme gibi özellikler sağlar.
 
+## Özellikler
+- Asenkron endpoint’ler, düzgün **error handling** ile  
+- JSON formatında input/output  
+- Tüm endpoint’ler için logging  
+- `/stats` endpoint ile istek sayısı takibi  
+- `/health` endpoint ile sistem sağlık durumu kontrolü
 
-\## Description
+## Endpoint’ler
+- `GET /` → API çalışıyor mu kontrol eder  
+- `GET /health` → Sistem sağlık durumunu döner  
+- `POST /summarize` → JSON formatında `{"text": "..."}` alır ve metnin özetini döner  
+- `GET /stats` → `/summarize` endpoint’ine yapılan toplam istek sayısını döner
 
-This is an async REST API built with FastAPI, ready for AI model integration. 
+## Kullanılan Teknolojiler
+- Python 3.11+  
+- FastAPI  
+- Pydantic  
+- Uvicorn  
+- Git / GitHub  
 
-It provides endpoints to check system health, summarize text, and track request statistics.
+## Lokal Çalıştırma
 
-
-
-\## Features
-
-\- Async endpoints with proper error handling
-
-\- JSON input/output
-
-\- Logging for all endpoints
-
-\- Request counting (/stats)
-
-\- Health check (/health)
-
-
-
-\## Endpoints
-
-\- `GET /` → API status
-
-\- `GET /health` → Health check
-
-\- `POST /summarize` → Accepts JSON `{"text": "..."}` and returns a summary
-
-\- `GET /stats` → Returns total summarize requests count
-
-
-
-\## Tech Stack
-
-\- Python 3.11+
-
-\- FastAPI
-
-\- Pydantic
-
-\- Uvicorn
-
-\- Git / GitHub
-
-
-
-\## Run Locally
+1. **Sanal ortam oluştur:**
 
 ```bash
-
-\# Create virtual environment
-
 python -m venv venv
-
-\# Activate venv
-
-.\\venv\\Scripts\\activate  # Windows
-
-source venv/bin/activate  # Mac/Linux
-
-\# Install dependencies
-
-pip install -r requirements.txt
-
-\# Start server
-
-uvicorn app.main:app --reload
-
-
-
